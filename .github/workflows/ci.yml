@@ -45,13 +45,20 @@ jobs:
         run: pip install "ruff==0.15.20"
       - name: Ruff check (baseline in ruff.toml)
         if: env.PY_EXISTING != ''
-        run: ruff check $PY_EXISTING
+        run: |
+          # PY_EXISTING is a space-separated file list; word splitting is intended.
+          # shellcheck disable=SC2086
+          ruff check $PY_EXISTING
       - name: Byte-compile
         if: env.PY_EXISTING != ''
-        run: python -m py_compile $PY_EXISTING
+        run: |
+          # shellcheck disable=SC2086
+          python -m py_compile $PY_EXISTING
       - name: Ruff format
         if: env.PY_EXISTING != ''
-        run: ruff format --check $PY_EXISTING
+        run: |
+          # shellcheck disable=SC2086
+          ruff format --check $PY_EXISTING
 
   web:
     name: Web — JS syntax + HTML validation
