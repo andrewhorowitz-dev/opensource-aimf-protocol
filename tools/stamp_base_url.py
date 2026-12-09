@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Stamp the site's base URL into the spots that genuinely require an absolute URL.
+"""Stamp the site's base URL into the spots that genuinely require an absolute URL,
+and its published contact email from the one contact constant.
 
 The base URL lives in exactly one place: ``base_url`` in ``site.config.json``.
 Every internal link in the pages is relative, so pages carry no host at all.
@@ -28,7 +29,9 @@ STAMPED_FILES = [
 
 
 def main() -> int:
-    base = json.loads((ROOT / "site.config.json").read_text())["base_url"].rstrip("/")
+    config = json.loads((ROOT / "site.config.json").read_text())
+    base = config["base_url"].rstrip("/")
+    contact = config["contact_email"]
     index = (ROOT / "index.html").read_text()
     m = re.search(r'rel="canonical" href="(https?://[^/"]+)', index)
     if not m:
@@ -46,6 +49,16 @@ def main() -> int:
         total += n
         print(f"{rel}: {n} absolute reference(s) governed by base_url")
     print(f"base_url = {base} (was {current}); {total} stamped reference(s)")
+    # Published contact email: the footer mailboxes on the legacy
+    # personal host derive from contact_email (the personal-class
+    # default declared in fleet-kit's fleet-identity.json).
+    for rel in ("index.html", "404.html"):
+        p = ROOT / rel
+        text = p.read_text()
+        stamped = re.sub(r"\b(?:hello|andrew)@andrewdhorowitz\.com\b", contact, text)
+        if stamped != text:
+            p.write_text(stamped)
+    print(f"contact email governed by contact_email = {contact}")
     return 0
 
 
