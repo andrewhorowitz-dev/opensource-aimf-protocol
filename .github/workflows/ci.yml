@@ -1,16 +1,18 @@
-# CI — thin caller for the shared fleet workflow (kit v3.6;
-# host re-pointed in v3.6.1).
-# The baseline checks themselves (Python / Web / actionlint) live in
-# the public fleet-ci repo as a reusable workflow; this file only
-# points at them, so a kit CI fix lands once, centrally, and this
-# repo picks it up on its next run. There are no jobs to edit here —
-# the only knob is the inputs block below. (The host repo is public
-# because GitHub lets a public repository call only public-hosted
-# reusable workflows; the v3.6 caller pointed at the private
-# template repo and could not run.)
-# Installed to .github/workflows/ci.yml by update-ci.sh (until then
-# it travels in this repo at ci-src/ci.yml — the Muse GitHub App
-# cannot push files under .github/workflows/; the repo owner can).
+# CI — inline/self-contained (converted 2026-12-08).
+# This file used to be a thin caller for the shared fleet-ci
+# reusable workflow, but that host (andrewlabresearchstudio/fleet-ci)
+# is private, and GitHub lets a repo call reusable workflows only
+# from its own org or a public host — this repo lives in
+# andrewhorowitz-dev, so the call could never start (every run
+# failed at startup with zero jobs). Andrew chose the inline shape
+# on 2026-12-08 (the catchment-mirror pattern): the three jobs
+# below are the fleet-ci baseline jobs copied in — Python (ruff +
+# byte-compile), Web (JS syntax + HTML validation), and Workflows
+# (actionlint, pinned binary from the official release). Job names
+# are unchanged from the reusable workflow's, so the check names
+# on PRs stay the same. Every step whose files are absent skips
+# cleanly instead of failing. The caller's one input (py_files)
+# is inlined as the Python job's PY_FILES env value.
 name: CI
 
 on:
@@ -22,7 +24,103 @@ permissions:
   contents: read
 
 jobs:
-  fleet-ci:
-    uses: andrewhorowitz-dev/fleet-ci/.github/workflows/fleet-ci.yml@main
-    with:
-      py_files: "app.py main.py"
+  python:
+    name: Python — ruff + byte-compile
+    runs-on: ubuntu-latest
+    env:
+      PY_FILES: "app.py main.py"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Keep only the listed files that exist
+        run: |
+          existing=""
+          for f in $PY_FILES; do [ -f "$f" ] && existing="$existing $f"; done
+          echo "PY_EXISTING=$existing" >> "$GITHUB_ENV"
+          if [ -z "$existing" ]; then echo "No listed Python files present — Python checks will skip."; fi
+      - name: Install ruff (pinned to the audited version)
+        if: env.PY_EXISTING != ''
+        run: pip install "ruff==0.15.20"
+      - name: Ruff check (baseline in ruff.toml)
+        if: env.PY_EXISTING != ''
+        run: |
+          # PY_EXISTING is a space-separated file list; word splitting is intended.
+          # shellcheck disable=SC2086
+          ruff check $PY_EXISTING
+      - name: Byte-compile
+        if: env.PY_EXISTING != ''
+        run: |
+          # shellcheck disable=SC2086
+          python -m py_compile $PY_EXISTING
+      - name: Ruff format
+        if: env.PY_EXISTING != ''
+        run: |
+          # shellcheck disable=SC2086
+          ruff format --check $PY_EXISTING
+
+  web:
+    name: Web — JS syntax + HTML validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "20"
+      - name: Syntax-check the middleware, if present (ES module)
+        run: |
+          if [ -f functions/_middleware.js ]; then
+            cp functions/_middleware.js /tmp/_middleware.mjs
+            node --check /tmp/_middleware.mjs
+          else
+            echo "No functions/_middleware.js — skipping."
+          fi
+      - name: Syntax-check index.html's inline scripts, if present
+        run: |
+          if [ -f index.html ]; then
+            python3 - <<'PY'
+          import re, pathlib
+          html = pathlib.Path("index.html").read_text()
+          scripts = re.findall(r"<script>(.*?)</script>", html, re.S)
+          for i, s in enumerate(scripts):
+              pathlib.Path(f"/tmp/inline-{i}.js").write_text(s)
+          print(f"extracted {len(scripts)} inline script(s)")
+          PY
+            for f in /tmp/inline-*.js; do [ -e "$f" ] || continue; node --check "$f"; done
+          else
+            echo "No index.html — skipping."
+          fi
+      - name: Validate HTML, if index.html is present
+        run: |
+          if [ -f index.html ]; then
+            # Respect a repo-carried config (a repo may tune rules its
+            # markup style needs); only write the stock one when the
+            # repo has none.
+            if [ ! -f .htmlvalidate.json ]; then
+              printf '{ "extends": ["html-validate:recommended"] }' > .htmlvalidate.json
+            fi
+            npx --yes html-validate@9 index.html
+          else
+            echo "No index.html — skipping."
+          fi
+
+  actionlint:
+    name: Workflows — actionlint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Download actionlint (pinned v1.7.11, official release)
+        run: |
+          if compgen -G ".github/workflows/*.yml" >/dev/null || compgen -G ".github/workflows/*.yaml" >/dev/null; then
+            curl -sSfL -o /tmp/actionlint.tar.gz \
+              https://github.com/rhysd/actionlint/releases/download/v1.7.11/actionlint_1.7.11_linux_amd64.tar.gz
+            tar -xzf /tmp/actionlint.tar.gz -C /tmp actionlint
+            echo "ACTIONLINT_BIN=/tmp/actionlint" >> "$GITHUB_ENV"
+          else
+            echo "No workflow files present — actionlint will skip."
+          fi
+      - name: Lint the workflow files
+        if: env.ACTIONLINT_BIN != ''
+        run: |
+          "$ACTIONLINT_BIN" -color
