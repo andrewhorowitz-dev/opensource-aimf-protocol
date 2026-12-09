@@ -1,17 +1,17 @@
-# Links — thin caller for the shared fleet link check (kit v3.7).
-# The check itself (lychee over the repo's Markdown files) lives in
-# the public fleet-ci repo as a reusable workflow; this file only
-# points at it, so a kit fix lands once, centrally, and this repo
-# picks it up on its next scheduled run. There are no jobs to edit
-# here and no inputs — the check is identical in every repo.
-# The triggers are unchanged from the standalone file this
-# replaces: weekly schedule plus manual dispatch, BY DESIGN — it
-# never runs on push or PR, so a rotten external link can't block
-# work; the weekly run failing visibly is the rot alarm.
-# Installed to .github/workflows/links.yml by update-ci.sh (until
-# then it travels in this repo at ci-src/links.yml — the Muse
-# GitHub App cannot push files under .github/workflows/; the repo
-# owner can).
+# Links — inline/self-contained (converted 2026-12-08).
+# This file used to be a thin caller for the shared fleet-ci
+# reusable workflow, but that host (andrewlabresearchstudio/fleet-ci)
+# is private, and GitHub lets a repo call reusable workflows only
+# from its own org or a public host — this repo lives in
+# andrewhorowitz-dev, so the call could never start. Andrew chose
+# the inline shape on 2026-12-08: the job below is the fleet-links
+# job copied in (lychee over the repo's Markdown files; loopback
+# targets and the example.* placeholder domains excluded, everything
+# else that 404s fails the run). The job name is unchanged from the
+# reusable workflow's, so the check name stays the same.
+# The triggers are unchanged from the caller this replaces: manual
+# dispatch only — BY DESIGN it never runs on push or PR, so a rotten
+# external link can't block work; a failing run is the rot alarm.
 name: Links
 
 on:
@@ -21,5 +21,16 @@ permissions:
   contents: read
 
 jobs:
-  fleet-links:
-    uses: andrewhorowitz-dev/fleet-ci/.github/workflows/fleet-links.yml@main
+  links:
+    name: Lychee link check (Markdown)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Markdown links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress --exclude-loopback
+            --exclude 'example\.(com|org|net)'
+            './**/*.md'
+          fail: true
