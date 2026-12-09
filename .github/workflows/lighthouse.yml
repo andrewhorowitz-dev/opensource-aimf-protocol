@@ -1,20 +1,21 @@
-# Lighthouse — thin caller for the shared fleet Lighthouse audit
-# (kit v3.7).
-# The audit machinery (Lighthouse CI, report-only) lives in the
-# public fleet-ci repo as a reusable workflow; this file only
-# points at it and passes the one thing that differs per repo —
-# the urls input below — so a kit fix lands once, centrally, and
-# this repo picks it up on its next scheduled run. The triggers
-# are unchanged from the standalone file this replaces: weekly
-# schedule plus manual dispatch. Report-only: this workflow never
-# fails a build.
+# Lighthouse — inline/self-contained (converted 2026-12-08).
+# This file used to be a thin caller for the shared fleet-ci
+# reusable workflow, but that host (andrewlabresearchstudio/fleet-ci)
+# is private, and GitHub lets a repo call reusable workflows only
+# from its own org or a public host — this repo lives in
+# andrewhorowitz-dev, so the call could never start. Andrew chose
+# the inline shape on 2026-12-08: the job below is the
+# fleet-lighthouse job copied in (Lighthouse CI, report-only), and
+# the caller's one input — the urls below — is inlined. The job
+# name is unchanged from the reusable workflow's, so the check
+# name stays the same. Report-only: no assertions are configured,
+# so this workflow never fails a build; the report is uploaded as
+# a run artifact and to temporary public storage.
+# The triggers are unchanged from the caller this replaces:
+# manual dispatch only.
 # This repo's page: https://aimf.andrewdhorowitz.com/ (the invite
 # page's canonical home since the 2026-10-29 move; the github.io
 # mirror serves the same page).
-# Installed to .github/workflows/lighthouse.yml by update-ci.sh
-# (until then it travels in this repo at ci-src/lighthouse.yml —
-# the Muse GitHub App cannot push files under .github/workflows/;
-# the repo owner can).
 name: Lighthouse
 
 on:
@@ -24,8 +25,15 @@ permissions:
   contents: read
 
 jobs:
-  fleet-lighthouse:
-    uses: andrewhorowitz-dev/fleet-ci/.github/workflows/fleet-lighthouse.yml@main
-    with:
-      urls: |
-        https://aimf.andrewdhorowitz.com/
+  lighthouse:
+    name: Lighthouse audit (report-only)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Lighthouse CI (report-only)
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          urls: |
+            https://aimf.andrewdhorowitz.com/
+          uploadArtifacts: true
+          temporaryPublicStorage: true
