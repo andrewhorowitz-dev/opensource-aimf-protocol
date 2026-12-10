@@ -10,8 +10,8 @@
   "public_urls": {
     "demo": null,
     "docs": null,
-    "interactive": "https://aimf.andrewdhorowitz.com/docs/interactive-architecture.html",
-    "site": "https://aimf.andrewdhorowitz.com/"
+    "interactive": "https://aimf.andrewhorowitz.dev/docs/interactive-architecture.html",
+    "site": "https://aimf.andrewhorowitz.dev/"
   },
   "release_state": "testing",
   "section": {
