@@ -20,3 +20,5 @@ Bots: read the raw files, e.g. `https://raw.githubusercontent.com/andrewhorowitz
 
 ## License
 [![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2Fandrewhorowitz-dev%2Fopensource-aimf-protocol.svg?type=large)](https://app.fossa.com/projects/git%2Bgithub.com%2Fandrewhorowitz-dev%2Fopensource-aimf-protocol?ref=badge_large)
+
+<!-- repo-guard verification: non-functional change -->
