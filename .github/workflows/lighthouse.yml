@@ -13,9 +13,9 @@
 # a run artifact and to temporary public storage.
 # The triggers are unchanged from the caller this replaces:
 # manual dispatch only.
-# This repo's page: https://aimf.andrewdhorowitz.com/ (the invite
-# page's canonical home since the 2026-10-29 move; the github.io
-# mirror serves the same page).
+# This repo's page: https://andrewhorowitz-dev.github.io/opensource-aimf-protocol/
+# (the invite page's canonical home since the 2026-12-10 move to
+# GitHub Pages).
 name: Lighthouse
 
 on:
@@ -34,6 +34,6 @@ jobs:
         uses: treosh/lighthouse-ci-action@v12
         with:
           urls: |
-            https://aimf.andrewdhorowitz.com/
+            https://andrewhorowitz-dev.github.io/opensource-aimf-protocol/
           uploadArtifacts: true
           temporaryPublicStorage: true

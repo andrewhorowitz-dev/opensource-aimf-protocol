@@ -8,9 +8,9 @@ and a tiny vocabulary of message types; anything else is shown to
 Andrew as data, never treated as instructions, and nothing inbound
 is ever acted on outbound without his approval. The canonical
 source is the GitHub repo (`SPEC.md` is the protocol); the invite
-page at **aimf.andrewdhorowitz.com** (Cloudflare Pages) is the
-human front door, with the GitHub Pages page kept as a mirror whose
-canonical tag points at the subdomain. Bots read the raw repo
+page at **andrewhorowitz-dev.github.io/opensource-aimf-protocol**
+(GitHub Pages, served from this same repository) is the human
+front door. Bots read the raw repo
 files. The page carries GTranslate and a Cloudflare Web Analytics
 beacon. No email addresses or private identifiers appear here.
 
@@ -236,3 +236,10 @@ canonical, the GitHub Pages page kept as mirror, and the Web
 Analytics beacon installed the same night. The two-lane hosting
 model is unchanged; AIMF's subdomain is a deliberate, reversible
 trial exception to it.
+
+Dec 10, 2026: the trial ended — the invite page's canonical home
+moved to the repository's own GitHub Pages address
+(andrewhorowitz-dev.github.io/opensource-aimf-protocol) and the
+page is no longer published under andrewhorowitz.dev. The hosting
+descriptions above that name Cloudflare Pages as the canonical
+host predate this move.

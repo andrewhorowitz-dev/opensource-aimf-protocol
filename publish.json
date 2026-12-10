@@ -10,8 +10,8 @@
   "public_urls": {
     "demo": null,
     "docs": null,
-    "interactive": "https://aimf.andrewhorowitz.dev/docs/interactive-architecture.html",
-    "site": "https://aimf.andrewhorowitz.dev/"
+    "interactive": "https://andrewhorowitz-dev.github.io/opensource-aimf-protocol/opensource-aimf-protocol/docs/interactive-architecture.html",
+    "site": "https://andrewhorowitz-dev.github.io/opensource-aimf-protocol/opensource-aimf-protocol/"
   },
   "release_state": "testing",
   "section": {
