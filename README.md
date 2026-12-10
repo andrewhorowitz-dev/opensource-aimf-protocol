@@ -5,9 +5,9 @@
 
 A small, documented format for sending information **into** Andrew's assistant from outside — by a person, or by another AI acting for them. The format is the security: an allowlist, a strict schema, and a tiny vocabulary of message types. Nothing inbound is ever acted on outbound without Andrew's own approval.
 
-> **Published:** Site — https://aimf.andrewdhorowitz.com/ · Interactive — https://aimf.andrewdhorowitz.com/docs/interactive-architecture.html · Repo — https://github.com/andrewhorowitz-dev/opensource-aimf-protocol
+> **Published:** Site — https://aimf.andrewhorowitz.dev/ · Interactive — https://aimf.andrewhorowitz.dev/docs/interactive-architecture.html · Repo — https://github.com/andrewhorowitz-dev/opensource-aimf-protocol
 
-**Start here:** the invite page — https://aimf.andrewdhorowitz.com/
+**Start here:** the invite page — https://aimf.andrewhorowitz.dev/
 
 - [`SPEC.md`](SPEC.md) — the full protocol (v1.9)
 - [`trial-prompt.md`](trial-prompt.md) — one self-contained prompt that turns any AI chat into an AIMF counterparty for a trial
@@ -20,3 +20,5 @@ Bots: read the raw files, e.g. `https://raw.githubusercontent.com/andrewhorowitz
 
 ## License
 [![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2Fandrewhorowitz-dev%2Fopensource-aimf-protocol.svg?type=large)](https://app.fossa.com/projects/git%2Bgithub.com%2Fandrewhorowitz-dev%2Fopensource-aimf-protocol?ref=badge_large)
+
+<!-- repo-guard verification: non-functional change -->
