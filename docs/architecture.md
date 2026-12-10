@@ -41,7 +41,7 @@ C4Context
     System(aimf, "AIMF - Inbound Message Format", "A documented envelope format with hard gates (allowlist, schema, message types) for sending information into Andrew's assistant.")
 
     System_Ext(gh, "GitHub", "Canonical repo: the spec, trial prompt, and test vectors. If it isn't in the repo, it isn't an update.")
-    System_Ext(cf, "Cloudflare Pages", "Serves the canonical invite page at aimf.andrewdhorowitz.com.")
+    System_Ext(cf, "Cloudflare Pages", "Served the canonical invite page at the project's former custom domain.")
     System_Ext(transport, "Message Transports", "Email, a shared Drive folder, or a designated chat. The same envelope rides all three.")
     System_Ext(muse, "Muse - assistant side", "Runs the report-only attempt monitor the spec requires (section 10) and surfaces validated messages to Andrew.")
 
@@ -128,7 +128,7 @@ C4Deployment
     }
 
     Deployment_Node(cloudflare, "Cloudflare Pages", "Canonical hosting + analytics") {
-        Container(page, "Invite Page", "Static HTML - UI screen", "The canonical front door at aimf.andrewdhorowitz.com: the pitch, the start-here path, and the agreement registry.")
+        Container(page, "Invite Page", "Static HTML - UI screen", "The canonical front door at the project's former custom domain: the pitch, the start-here path, and the agreement registry.")
         Container(wa, "Web Analytics Beacon", "Cloudflare Web Analytics - server", "Page-level counts for the subdomain, from the beacon embedded in the page.")
     }
 
@@ -231,7 +231,7 @@ flags a missing acknowledgement as overdue.
 
 Built from the AIMF repo (`SPEC.md` v1.9, `README.md`,
 `index.html`, `CHANGELOG.md`) and the recorded Oct 29 move: the
-Cloudflare Pages project serving aimf.andrewdhorowitz.com as
+Cloudflare Pages project serving the project's custom domain as
 canonical, the GitHub Pages page kept as mirror, and the Web
 Analytics beacon installed the same night. The two-lane hosting
 model is unchanged; AIMF's subdomain is a deliberate, reversible
@@ -240,6 +240,6 @@ trial exception to it.
 Dec 10, 2026: the trial ended — the invite page's canonical home
 moved to the repository's own GitHub Pages address
 (andrewhorowitz-dev.github.io/opensource-aimf-protocol) and the
-page is no longer published under andrewhorowitz.dev. The hosting
+page is no longer published under any custom domain. The hosting
 descriptions above that name Cloudflare Pages as the canonical
 host predate this move.
