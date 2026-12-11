@@ -24,8 +24,8 @@ permissions:
   contents: read
 
 jobs:
-  python:
-    name: Python — ruff + byte-compile
+  build:
+    name: build
     runs-on: ubuntu-latest
     env:
       PY_FILES: "app.py main.py"
