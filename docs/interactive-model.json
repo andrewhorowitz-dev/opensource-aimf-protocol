@@ -62,7 +62,7 @@
       "title": "Email"
     },
     "mirror": {
-      "body": "The invite page on the github.io address, kept as a mirror; its canonical tag points at aimf.andrewdhorowitz.com.",
+      "body": "The invite page on the github.io address — now the canonical home; its canonical tag names that address.",
       "host": "GitHub Pages",
       "icon": "🪟",
       "k": "UI screen — static HTML",
@@ -83,7 +83,7 @@
       "title": "Andrew"
     },
     "page": {
-      "body": "The canonical front door at aimf.andrewdhorowitz.com: what AIMF is, how to start, and the agreement registry.",
+      "body": "The canonical front door on the github.io address (andrewhorowitz-dev.github.io/opensource-aimf-protocol): what AIMF is, how to start, and the agreement registry.",
       "host": "Cloudflare Pages",
       "icon": "🪟",
       "k": "UI screen — static HTML",
