@@ -68,7 +68,7 @@ jobs:
           echo "ready=$ready" >> "$GITHUB_OUTPUT"
       - name: SonarCloud scan (report-only)
         if: steps.preflight.outputs.ready == 'true'
-        uses: SonarSource/sonarqube-scan-action@v8
+        uses: SonarSource/sonarqube-scan-action@v9
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
